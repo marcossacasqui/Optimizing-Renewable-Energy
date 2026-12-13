@@ -11,6 +11,8 @@ Input parameters, model and results supporting the paper *"Optimizing Renewable 
 | `data/caso_conveniente/` | Convenient case (partly self-supplied): same files |
 | `results/caso_forzado/` | Scenario summary (`Resumen_Escenarios__*.csv`) and full results per scenario (`SelectedResults__escenario_N__*.csv`) |
 | `results/caso_conveniente/` | Same files for the convenient case |
+| `figures/` | `Figures_3-10.xlsx`: data and native charts for Figs. 3-10 of the paper |
+| `scripts/` | `run_scenarios.py`: builds, solves and checks the six runs |
 
 The two cases differ only in the domestic light-crude availability (`MINOIL2`).
 
@@ -26,9 +28,20 @@ Horizon 2026-2051. Total discounted cost in MM USD.
 
 Capacity factors: PWRSOL (solar PV, no storage) 24-h average 0.160; PWRSOL2 (solar PV + battery) flat 0.173.
 
-## Reproducing a scenario
+## Reproducing the runs
 
-Requires [GLPK](https://www.gnu.org/software/glpk/) (`glpsol`). **The data files hold the 0% fuel price with a 5% discount rate, which is not one of the three published scenarios.** Edit a copy of the data file first:
+Requirements: Python 3.8+ and [GLPK](https://www.gnu.org/software/glpk/) with `glpsol` in the PATH. The runs were verified with **GLPK 4.65**; each takes about 2 minutes.
+
+```
+python scripts/run_scenarios.py                            # all six runs
+python scripts/run_scenarios.py --case forzado --scenario 3  # one run
+```
+
+The script writes each run to `run/<case>_<scenario>/` and compares it with the published file in `results/`. Other GLPK versions should give the same total cost, but annual PWRSOL generation may differ slightly because the dispatch of surplus solar output is cost-neutral (Section 3.3 of the paper).
+
+### Running by hand
+
+**The files in `data/` hold the 0% fuel price with a 5% discount rate, which is not one of the three published scenarios.** Edit a copy first:
 
 | Scenario | `DiscountRate` | `IMPOIL` mode 1 price, all years ($/GJ) |
 |---|---|---|
@@ -36,9 +49,7 @@ Requires [GLPK](https://www.gnu.org/software/glpk/) (`glpsol`). **The data files
 | 2 | 0.08 | 11.80 |
 | 3 | 0.08 | 14.75 (unchanged) |
 
-To set the 8% rate, add the line `PETROPERU 0.08` directly below `param default 0.05 : DiscountRate :=`.
-
-The model writes its CSV files to a `results` folder that must already exist in the working directory. Run it outside `results/` of this repository:
+To set the 8% rate, add the line `PETROPERU 0.08` directly below `param default 0.05 : DiscountRate :=`. The model writes its CSV files to a `results` folder that must already exist in the working directory:
 
 ```
 mkdir -p run/results
@@ -47,3 +58,7 @@ glpsol -m ../model/model.txt -d my_scenario_data.txt -o solution.txt
 ```
 
 The total cost is on the `Cost` line of `run/results/SelectedResults.csv`.
+
+### Parameter workbooks and data files
+
+The `data__*.txt` files were written with [otoole](https://github.com/OSeMOSYS/otoole). The parameters can be read in the `PARAMETROS` sheet of the `NOSTROMO__*.xlsx` workbooks, but the runs use only the `data__*.txt` files: editing a workbook does not change a run.
