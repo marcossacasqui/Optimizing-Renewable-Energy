@@ -62,3 +62,15 @@ The total cost is on the `Cost` line of `run/results/SelectedResults.csv`.
 ### Parameter workbooks and data files
 
 The `data__*.txt` files were written with [otoole](https://github.com/OSeMOSYS/otoole). The parameters can be read in the `PARAMETROS` sheet of the `NOSTROMO__*.xlsx` workbooks, but the runs use only the `data__*.txt` files: editing a workbook does not change a run.
+
+## License
+
+| Content | License |
+|---|---|
+| `data/`, `results/`, `figures/` and this README | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE), © 2026 Marcos Sacasqui and Javier Estrada |
+| `scripts/` | [Apache License 2.0](LICENSE-CODE), © 2026 Marcos Sacasqui and Javier Estrada |
+| `model/model.txt` | [Apache License 2.0](LICENSE-CODE), © OSeMOSYS Forum steering committee; see the notice at the top of the file |
+
+When using the data, please cite:
+
+> Sacasqui, M. (2026). *Optimizing-Renewable-Energy: OSeMOSYS input parameters, scenario definitions, and results for Oil Block 192* [Data set]. GitHub. https://github.com/marcossacasqui/Optimizing-Renewable-Energy
